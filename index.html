@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FX TRADER VIP HACK</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: #000; overflow: hidden; }
+
+        .app-container { 
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; 
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); padding: 15px; 
+        }
+
+        .card { 
+            background: rgba(0, 0, 0, 0.9); padding: 25px; border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); width: 100%; max-width: 450px; 
+            border: 2px solid #fdbb2d; text-align: center; 
+        }
+
+        .logo h1 { color: #fdbb2d; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 0 0 10px #fdbb2d; }
+        .logo p { color: #fff; font-size: 0.85rem; margin-bottom: 20px; }
+
+        .device-box { 
+            background: rgba(253, 187, 45, 0.1); border: 2px dashed #fdbb2d; 
+            padding: 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; 
+        }
+
+        .main-input { 
+            width: 100%; padding: 12px; border: 1px solid #333; border-radius: 6px; 
+            background: #111; color: #fff; margin-bottom: 15px; outline: none; 
+        }
+
+        .btn { 
+            width: 100%; background: #fdbb2d; color: #1a2a6c; border: none; padding: 12px; 
+            border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; 
+            transition: 0.3s; margin-bottom: 10px; text-decoration: none; display: block; 
+        }
+
+        /* চারকোনা ড্র্যাগেবল ওভারলে */
+        #overlay {
+            position: fixed; top: 50px; right: 20px; width: 130px; height: 110px;
+            background: rgba(0, 0, 0, 0.95); border-radius: 10px; border: 2px solid #00f3ff;
+            box-shadow: 0 0 15px #00f3ff; z-index: 99999; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            cursor: move; touch-action: none; user-select: none;
+        }
+
+        .pred-val { font-size: 1.6rem; font-weight: bold; color: #FFD700; text-shadow: 0 0 10px #FFD700; }
+        .pred-timer { font-size: 0.8rem; color: #00FF00; margin-top: 5px; font-weight: bold; }
+
+        .hidden { display: none !important; }
+        iframe { width: 100%; height: 100vh; border: none; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="mainUI">
+    <div id="loginPage" class="card">
+        <div class="logo">
+            <h1>🔮 FX TRADER VIP</h1>
+            <p>Advanced 30sec Prediction System</p>
+        </div>
+        <div class="device-box" onclick="copyID()">
+            <div style="color: #fff; font-size: 0.7rem;">DEVICE ID (Click to Copy)</div>
+            <div id="deviceID" style="color:#fdbb2d; font-weight:bold;">LOADING...</div>
+        </div>
+        <input type="text" id="authKey" class="main-input" placeholder="Enter Activation Code">
+        <button class="btn" onclick="checkLogin()">🚀 ACCESS SYSTEM</button>
+        <p id="errorMsg" style="color: #ff4444; font-size: 0.8rem; margin-top: 5px;"></p>
+    </div>
+
+    <div id="selectionPage" class="card hidden">
+        <h1>SELECT GAME</h1>
+        <button class="btn" onclick="startHack()">🎮 START HACK (AMAR CLUB)</button>
+        <button class="btn" style="background:#ff4444; color:#fff;" onclick="location.reload()">🔒 LOGOUT</button>
+    </div>
+</div>
+
+<iframe id="gameFrame" src=""></iframe>
+
+<div id="overlay" onmousedown="dragMouseDown(event)" ontouchstart="dragTouchStart(event)">
+    <div style="color: #00f3ff; font-size: 0.6rem; font-weight: bold; margin-bottom: 5px;">FX VIP SIGNAL</div>
+    <div id="signal" class="pred-val">WAIT</div>
+    <div id="timer" class="pred-timer">00:30</div>
+</div>
+
+<script>
+    // --- Firebase Config ---
+    const firebaseConfig = {
+        apiKey: "AIzaSyCFNfJZCOZ0mfA01E60PhVjCd70ZnVmK_Q",
+        authDomain: "hack-2-1fb71.firebaseapp.com",
+        databaseURL: "https://hack-2-1fb71-default-rtdb.firebaseio.com",
+        projectId: "hack-2-1fb71",
+        storageBucket: "hack-2-1fb71.firebasestorage.app",
+        messagingSenderId: "745224402932",
+        appId: "1:745224402932:web:06066edff916bbe224aba1"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // ডিভাইস আইডি সেটআপ
+    let myID = localStorage.getItem('fx_device_id') || "AI-" + Math.floor(10000 + Math.random() * 90000);
+    localStorage.setItem('fx_device_id', myID);
+    document.getElementById('deviceID').innerText = myID;
+
+    function copyID() {
+        navigator.clipboard.writeText(myID);
+        alert("ID Copied: " + myID);
+    }
+
+    // এডমিন কানেক্টেড লগিন লজিক
+    async function checkLogin() {
+        const inputKey = document.getElementById('authKey').value;
+        const errorMsg = document.getElementById('errorMsg');
+        
+        if(!inputKey) return alert("Please enter code!");
+
+        try {
+            // ১. সিস্টেম স্ট্যাটাস চেক (Lock/Unlock)
+            const statusSnap = await db.ref('status').get();
+            if(statusSnap.val() === "locked") {
+                return alert("SYSTEM IS LOCKED BY ADMIN!");
+            }
+
+            // ২. ব্যান চেক
+            const banSnap = await db.ref('devices/' + myID).get();
+            if(banSnap.val() === true) {
+                return alert("YOUR DEVICE IS BLACKLISTED!");
+            }
+
+            // ৩. পাসওয়ার্ড চেক (এডমিন প্যানেল থেকে আসা)
+            const passSnap = await db.ref('password').get();
+            const correctPass = passSnap.val();
+
+            if(inputKey === correctPass) {
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('selectionPage').classList.remove('hidden');
+            } else {
+                errorMsg.innerText = "INVALID ACTIVATION CODE!";
+            }
+        } catch (e) {
+            alert("Connection Error!");
+        }
+    }
+
+    function startHack() {
+        document.getElementById('mainUI').style.display = 'none';
+        const frame = document.getElementById('gameFrame');
+        frame.src = "https://amarclub18.com";
+        frame.style.display = 'block';
+        document.getElementById('overlay').style.display = 'flex';
+        runEngine();
+    }
+
+    function runEngine() {
+        setInterval(() => {
+            const sec = new Date().getSeconds();
+            const remaining = 30 - (sec % 30);
+            document.getElementById('timer').innerText = "Next: 00:" + (remaining < 10 ? "0"+remaining : remaining);
+            if(remaining === 30 || document.getElementById('signal').innerText === "WAIT") {
+                const res = Math.random() > 0.5 ? "BIG" : "SMALL";
+                document.getElementById('signal').innerText = res;
+                document.getElementById('signal').style.color = res === "BIG" ? "#FFD700" : "#00f3ff";
+            }
+        }, 1000);
+    }
+
+    // ড্র্যাগ লজিক
+    let elmnt = document.getElementById("overlay");
+    let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+    function dragMouseDown(e) {
+        e.preventDefault();
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        document.onmouseup = () => { document.onmousemove = null; };
+        document.onmousemove = (e) => {
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+            elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        };
+    }
+
+    function dragTouchStart(e) {
+        let touch = e.touches[0];
+        pos3 = touch.clientX;
+        pos4 = touch.clientY;
+        document.ontouchend = () => { document.ontouchmove = null; };
+        document.ontouchmove = (e) => {
+            let touch = e.touches[0];
+            pos1 = pos3 - touch.clientX;
+            pos2 = pos4 - touch.clientY;
+            pos3 = touch.clientX;
+            pos4 = touch.clientY;
+            elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+            elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        };
+    }
+</script>
+
+</body>
+</html>
